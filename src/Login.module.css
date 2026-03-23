@@ -1,0 +1,154 @@
+.container {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.welcome {
+  font-size: 20px;
+  color: slategray;
+  font-weight: 500;
+  height: 20px;
+}
+
+.pro {
+  display: flex;
+  align-items: center;
+  color: slategray;
+}
+/* تنسيق النموذج */
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start; /* تغيير من start */
+  width: auto;
+  height: auto;
+  padding: 20px;
+  gap: 15px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* قسم Login مع الأيقونة */
+.Login {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  width: 100%;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.Login h2{
+  color: #769292;
+}
+
+.icon_header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  padding: 10px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+/* حاوية الإدخال */
+.input-wrapper {
+  position: relative;
+  /* width: 400px; */
+  /* margin-bottom: 10px; */
+}
+
+/* أيقونات */
+.mail {
+  position: absolute;
+  left: 10px;
+  top: 20px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+}
+
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 20px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.eye:hover {
+  opacity: 1;
+}
+
+/* زر تسجيل الدخول */
+.Signin {
+  width: 100%;
+  background: #769292;
+}
+
+.Signin:hover {
+  background-color: #435e5e;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 100, 0, 0.3);
+}
+
+.Signin:active {
+  transform: translateY(0);
+}
+
+/* روابط إضافية */
+.links {
+  display: flex;
+  justify-content: space-between;
+  width: 400px;
+  margin-top: 10px;
+}
+
+.links a {
+  color: slategray;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.links a:hover {
+  color: darkgreen;
+  text-decoration: underline;
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 480px) {
+  .form-layout {
+    width: 90%;
+    padding: 20px;
+  }
+  
+  .input-wrapper,
+  input,
+  .Signin,
+  .links,
+  .Login {
+    width: 100%;
+  }
+  
+  label {
+    font-size: 14px;
+  }
+}
