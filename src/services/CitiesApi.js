@@ -7,7 +7,6 @@ class CityService {
         this.requestTimeout = 15000; // 15 ثانية
     }
 
-    // دالة مساعدة للـ headers
     getHeaders() {
         const headers = {
             'Accept': 'application/json',
@@ -22,7 +21,6 @@ class CityService {
         return headers;
     }
 
-    // دالة مساعدة للـ fetch مع timeout
     async fetchWithTimeout(url, options = {}, timeout = this.requestTimeout) {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), timeout);
@@ -46,34 +44,6 @@ class CityService {
         }
     }
 
-    // ============= COUNTRIES (الدول) =============
-    async getAllCountries(page = 1, pageSize = this.defaultPageSize) {
-        try {
-            const url = `${this.baseURL}/Dashboard/Country/GetAllCountry?page=${page}&pageSize=${pageSize}`;
-            
-            console.log('🌐 جلب الدول:', url);
-
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: this.getHeaders()
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
-            
-            // تحويل البيانات إلى شكل موحد
-            return this.formatCountryResponse(data, page, pageSize);
-            
-        } catch (error) {
-            console.error('❌ Error fetching countries:', error);
-            throw error;
-        }
-    }
-
-    // ============= CITIES (المدن) =============
     async getAllCities(page = 1, pageSize = this.defaultPageSize) {
         try {
             const url = `${this.baseURL}/Dashboard/City/GetAllCity?page=${page}&pageSize=${pageSize}`;
@@ -91,7 +61,6 @@ class CityService {
 
             const data = await response.json();
             
-            // تحويل البيانات إلى شكل موحد
             return this.formatCityResponse(data, page, pageSize);
             
         } catch (error) {
@@ -100,7 +69,6 @@ class CityService {
         }
     }
 
-    // جلب مدينة واحدة
     async getCityById(cityId) {
         try {
             const url = `${this.baseURL}/Dashboard/City/GetCityById/${cityId}`;
@@ -136,7 +104,6 @@ class CityService {
         }
     }
 
-    // ============= CREATE (إنشاء مدينة) =============
     async createCity(cityData) {
         try {
             const url = `${this.baseURL}/Dashboard/City/CreateCity`;
@@ -174,7 +141,6 @@ class CityService {
         }
     }
 
-    // ============= UPDATE (تحديث مدينة) =============
     async updateCity(cityId, cityData) {
         try {
             const url = `${this.baseURL}/Dashboard/City/UpdateCity/${cityId}`;
@@ -213,7 +179,6 @@ class CityService {
         }
     }
 
-    // ============= DELETE (حذف مدينة) =============
     async deleteCity(cityId) {
         try {
             const url = `${this.baseURL}/Dashboard/City/DeleteCity/${cityId}`;
@@ -246,7 +211,6 @@ class CityService {
         }
     }
 
-    // ============= HELPER FUNCTIONS =============
     formatCountryResponse(data, page, pageSize) {
         if (!data || !data.data) {
             return {
@@ -289,8 +253,6 @@ class CityService {
                 pagination: {
                     currentPage: page,
                     pageSize: pageSize,
-                    totalPages: 0,
-                    totalCount: 0
                 }
             };
         }

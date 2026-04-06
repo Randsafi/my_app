@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import styles from './form.module.css'
-import st from '../main/main.module.css'
 
 function Form({status}) {
   const [isOpen, setIsOpen] = useState(false)

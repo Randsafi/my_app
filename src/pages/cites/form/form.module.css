@@ -30,6 +30,10 @@
   gap: 10px
 }
 
+.header_card label {
+  font-size: large;
+}
+
 .body_card {
   width: 100%;
   height: auto;

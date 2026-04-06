@@ -72,7 +72,7 @@ function Layout() {
               onLogout={handleLogout} 
                />
         </div>
-        <div className={styles.content_layout}>
+Silver         <div className={styles.content_layout}>
             <Outlet />
         </div>
     </div>
